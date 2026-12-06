@@ -1,0 +1,79 @@
+:root {
+  --ink: #EEF2F8;
+  --soft: #A8B4C6;
+  --gold: #FFC93C;
+  --orange: #FF9A2A;
+  --steel: #1B2533;
+  --steel2: #243142;
+  --edge: #3C4A5E;
+  --bg: #0E141D;
+  --green: #7FE05A;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.6 "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+a { color: var(--gold); }
+
+/* En-tête : décor du jeu + logo */
+.hero {
+  text-align: center;
+  padding: 30px 16px 36px;
+  background: linear-gradient(180deg, rgba(8,12,20,.35), rgba(8,12,20,.92)), url("img/bg.jpg") center 35% / cover;
+  border-bottom: 3px solid var(--gold);
+}
+.hero .logo { width: min(520px, 88vw); height: auto; display: block; margin: 0 auto; filter: drop-shadow(0 10px 22px rgba(0,0,0,.6)); }
+.hero h1 { margin: 6px 0 0; font: 900 italic 28px/1.2 "Nunito", sans-serif; letter-spacing: .5px; text-transform: uppercase; color: var(--gold); text-shadow: 0 3px 0 #000; }
+.hero p { margin: 8px auto 0; max-width: 580px; color: #DCE4F0; }
+.hero.small { padding: 18px 16px 22px; }
+.hero.small .logo { width: min(300px, 72vw); }
+
+nav.top { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 18px; }
+nav.top a, .lang-switch button, .badge {
+  font: inherit; font-size: 15px; font-weight: 800;
+  color: #2A1A08; background: linear-gradient(180deg, #FFD36A, #FF9A2A);
+  border: 2px solid #2A1A08; border-radius: 12px; padding: 7px 18px;
+  text-decoration: none; cursor: pointer;
+}
+nav.top a.ghost { background: rgba(255,255,255,.12); color: #fff; border-color: rgba(255,255,255,.35); }
+.badge { display: inline-block; margin-top: 16px; background: linear-gradient(180deg, #A6F27A, #3E9A1E); color: #fff; text-shadow: 0 1px 0 #1A3A0A; }
+.lang-switch { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+.lang-switch button { background: rgba(255,255,255,.12); color: #fff; border-color: rgba(255,255,255,.35); }
+.lang-switch button[aria-pressed="true"] { background: linear-gradient(180deg, #FFD36A, #FF9A2A); color: #2A1A08; border-color: #2A1A08; }
+
+main { max-width: 840px; margin: 0 auto; padding: 26px 16px 40px; }
+.card {
+  background: linear-gradient(180deg, var(--steel2), var(--steel));
+  border: 2px solid var(--edge);
+  border-radius: 18px;
+  padding: 22px 22px 12px;
+  margin-bottom: 24px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.08);
+}
+h2 { margin: 0 0 6px; font: 900 italic 25px/1.25 "Nunito", sans-serif; color: #fff; }
+h3 { margin: 22px 0 6px; font-size: 18px; font-weight: 800; color: var(--gold); }
+p, li { color: #D7DFEA; }
+.muted { color: var(--soft); font-size: 15px; }
+
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; padding: 0; list-style: none; }
+.features li { background: rgba(0,0,0,.25); border: 1px solid var(--edge); border-radius: 14px; padding: 12px 14px; }
+.features b { display: block; color: var(--gold); }
+
+.mail {
+  display: inline-block; margin: 6px 0 14px;
+  background: linear-gradient(180deg, #A6F27A, #3E9A1E); color: #fff; text-decoration: none;
+  border: 2px solid #0A140A; border-radius: 12px; padding: 10px 20px; font-weight: 800;
+  text-shadow: 0 1px 0 #1A3A0A;
+}
+
+footer { text-align: center; padding: 10px 16px 40px; color: var(--soft); font-size: 14px; }
+footer a { margin: 0 6px; }
+
+/* Langue : seule la langue choisie est visible quand le JavaScript tourne. */
+.js [data-lang] { display: none; }
+.js [data-lang].on { display: block; }
+.js span[data-lang].on { display: inline; }
